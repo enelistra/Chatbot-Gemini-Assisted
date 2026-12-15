@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riyana's AI — Gemini-Powered Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-orb">R</div>
+        <div>
+          <h1>Riyana's AI</h1>
+          <span class="model-badge" id="modelBadge">Gemini</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="autoSpeakBtn" class="icon-pill" title="Toggle auto-speak AI responses" aria-pressed="false">
+          <span class="pill-icon">🔊</span>
+          <span class="pill-text">Voice Output: Off</span>
+        </button>
+        <button id="clearChatBtn" class="icon-pill" title="Clear conversation">
+          <span class="pill-text">New Chat</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-area">
+      <!-- Landing Hero (shown when chat is empty) -->
+      <section class="hero" id="heroSection">
+        <div class="hero-badge">Powered by Google Gemini + Search</div>
+        <h2>Ask <span class="gradient-text">Riyana's AI</span> anything.</h2>
+        <p class="hero-subtitle">
+          Real-time answers from Google, natural voice input &amp; output, and intelligent conversation in one place.
+        </p>
+
+        <div class="suggestions">
+          <button class="suggestion-chip" data-prompt="What are the latest breakthroughs in AI this week?">
+            Latest AI breakthroughs
+          </button>
+          <button class="suggestion-chip" data-prompt="Explain quantum computing in simple terms.">
+            Explain quantum computing
+          </button>
+          <button class="suggestion-chip" data-prompt="What is the weather like in Tokyo today?">
+            Weather in Tokyo today
+          </button>
+          <button class="suggestion-chip" data-prompt="Write a short motivational quote for a developer.">
+            Developer motivation
+          </button>
+        </div>
+      </section>
+
+      <!-- Chat Messages -->
+      <section class="chat-feed" id="chatFeed" aria-live="polite"></section>
+    </main>
+
+    <footer class="composer-wrap">
+      <div id="statusBanner" class="status-banner hidden"></div>
+      <form id="chatForm" class="composer">
+        <button
+          type="button"
+          id="micBtn"
+          class="mic-btn"
+          title="Voice input (click to speak)"
+          aria-label="Voice input"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" x2="12" y1="19" y2="22"/>
+          </svg>
+        </button>
+
+        <textarea
+          id="promptInput"
+          rows="1"
+          placeholder="Ask Riyana's AI anything or click the mic to speak..."
+          autocomplete="off"
+        ></textarea>
+
+        <button type="submit" id="sendBtn" class="send-btn" title="Send message" aria-label="Send message">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </form>
+      <p class="disclaimer">Riyana's AI uses Google Gemini with Search grounding. Verify important info.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
